@@ -1,17 +1,24 @@
 <template>
   <Dialog v-model:open="isOpen">
-    <!-- Card face (unchanged) -->
+    <!-- Card face -->
     <Card class="glass-card relative w-full h-full overflow-hidden">
-      <div class="absolute top-4 left-4">
-        <CardDescription class="text-base">Project</CardDescription>
-      </div>
-      <div class="absolute top-4 right-4 opacity-70">
-        <Brain class="w-10 h-10" />
-      </div>
-      <div class="flex h-full items-end p-6">
+      <div class="flex h-full flex-col gap-4 px-6">
+        <div class="flex items-center justify-between gap-2">
+          <CardDescription class="text-base">Project</CardDescription>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-3 py-1 text-sm font-medium text-violet-700 dark:text-violet-300">
+            <Brain class="h-4 w-4" aria-hidden="true" />
+            AI / Machine Learning
+          </span>
+        </div>
+        <div class="min-h-0 flex-1">
+          <AclNetworkArt />
+        </div>
         <div>
           <CardTitle class="text-3xl">ACL-Insight</CardTitle>
-          <CardDescription class="text-base">A machine learning approach to diagnosing ACL injuries</CardDescription>
+          <CardDescription class="mt-1 text-base">A deep learning model I trained to detect ACL tears from knee MRI scans</CardDescription>
+          <ul class="mt-3 flex flex-wrap gap-2 pr-12" aria-label="Model details">
+            <li v-for="tag in cardTags" :key="tag" class="rounded-full bg-foreground/5 px-2.5 py-1 text-xs font-medium">{{ tag }}</li>
+          </ul>
         </div>
       </div>
       <DialogTrigger class="absolute bottom-4 right-4">
@@ -294,8 +301,10 @@ import {
 import { Card, CardDescription, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogTrigger, DialogContent, DialogClose } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
+import AclNetworkArt from './AclNetworkArt.vue'
 
 const TOTAL = 8
+const cardTags = ['PyTorch', 'DenseNet-121 CNN', '91.67% accuracy']
 const isOpen = ref(false)
 const slide = ref(0)
 const transitionName = ref('slide-left')
