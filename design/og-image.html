@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  Source for public/og-image.jpg (the link preview on LinkedIn, WhatsApp, etc).
+  Open over the Vite dev server (npm run dev) at /design/og-image.html and
+  screenshot at 1200x630. Keep the JPEG under ~300 KB: WhatsApp can skip larger images.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden; position: relative;
+    background:
+      radial-gradient(700px 520px at 78% 45%, rgba(139, 92, 246, .42), transparent 70%),
+      radial-gradient(620px 460px at 45% 110%, rgba(59, 130, 246, .32), transparent 70%),
+      #151517;
+    color: #fff; font-family: system-ui, -apple-system, sans-serif;
+  }
+  .copy { position: absolute; left: 64px; top: 0; height: 630px; width: 560px; display: flex; flex-direction: column; justify-content: center; z-index: 2; }
+  h1 {
+    font-size: 104px; line-height: .98; font-weight: 780; letter-spacing: -.045em; padding-bottom: 14px;
+    background: linear-gradient(45deg, #4f93ff, #a684ff); -webkit-background-clip: text; color: transparent;
+  }
+  .role { margin-top: 16px; font-size: 36px; font-weight: 600; letter-spacing: -.02em; }
+  .url { margin-top: 36px; font-size: 25px; font-weight: 500; color: #b9b9c4; }
+  .grid {
+    position: absolute; left: 610px; top: -84px; width: 800px;
+    display: grid; grid-template-columns: repeat(4, 184px); grid-auto-rows: 184px; gap: 18px;
+    transform: rotate(-8deg);
+  }
+  .tile {
+    border-radius: 38px; display: grid; place-items: center; position: relative; overflow: hidden;
+    background: linear-gradient(145deg, #303036, #1e1e22);
+    border: 1.5px solid rgba(255, 255, 255, .16); box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
+  }
+  .tile i { font-size: 96px; }
+  .tile img { width: 150px; }
+  .me { grid-column: 2 / span 2; grid-row: 2 / span 2; background: linear-gradient(45deg, #3b82f6, #8b5cf6); border-color: rgba(255, 255, 255, .4); }
+  .me img { width: 420px; transform: rotate(8deg) translate(-6px, 2px); max-width: none; }
+  .bulb { background: linear-gradient(145deg, #ffdf3a, #f2b600); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <h1>Jonathan<br />Grinstead</h1>
+    <p class="role">Full Stack Software Developer</p>
+    <p class="url">jonathangrinstead.dev</p>
+  </div>
+  <div class="grid">
+    <div class="tile"><i class="devicon-python-plain colored"></i></div>
+    <div class="tile"><img src="/src/assets/weatherIcons/partly-cloudy-day.svg" alt="" /></div>
+    <div class="tile"><i class="devicon-ruby-plain colored"></i></div>
+    <div class="tile"></div>
+
+    <div class="tile">
+      <!-- snake -->
+      <svg width="184" height="184" viewBox="0 0 184 184">
+        <g fill="#8b5cf6"><rect x="36" y="116" width="26" height="26" rx="6"/><rect x="65" y="116" width="26" height="26" rx="6"/><rect x="94" y="116" width="26" height="26" rx="6"/><rect x="94" y="87" width="26" height="26" rx="6"/><rect x="94" y="58" width="26" height="26" rx="6" fill="#a98bff"/></g>
+        <rect x="123" y="29" width="26" height="26" rx="13" fill="#3b82f6"/>
+      </svg>
+    </div>
+    <div class="tile me"><img src="/src/assets/memoji.png" alt="" /></div>
+    <div class="tile"><i class="devicon-django-plain colored"></i></div>
+
+    <div class="tile bulb">
+      <svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.700 1.500-2.500 1-.9 1.500-2.200 1.500-3.500A6 6 0 0 0 6 8c0 1 .2 2.200 1.500 3.500.7.700 1.300 1.500 1.500 2.500M9 18h6M10 22h4"/></svg>
+    </div>
+    <div class="tile"><i class="devicon-tailwindcss-original colored"></i></div>
+
+    <div class="tile"><i class="devicon-typescript-plain colored"></i></div>
+    <div class="tile"><svg width="100" viewBox="0 0 128 111"><path fill="#42b883" d="M0 0h25.600L64 66.500 102.400 0H128L64 110.800z"/><path fill="#5d7892" d="M25.600 0h23.600L64 25.600 78.800 0h23.600L64 66.500z"/></svg></div>
+    <div class="tile"><i class="devicon-rails-plain colored"></i></div>
+    <div class="tile"><i class="devicon-javascript-plain colored"></i></div>
+  </div>
+</body>
+</html>
